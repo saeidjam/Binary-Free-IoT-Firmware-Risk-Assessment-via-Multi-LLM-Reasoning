@@ -1,0 +1,66 @@
+endpoints:
+  llama:
+    model: ${FIRMRISK_LLAMA_MODEL:-meta-llama/llama-3-8b-instruct}
+    base_url: ${FIRMRISK_LLAMA_BASE_URL:-https://openrouter.ai/api/v1}
+    api_key_env: FIRMRISK_LLAMA_API_KEY
+    timeout_s: 120
+    max_concurrency: 4
+    requests_per_minute: 60
+    supports_seed: true
+    supports_json_mode: false
+
+  deepseek:
+    model: ${FIRMRISK_DEEPSEEK_MODEL:-deepseek/deepseek-chat}
+    base_url: ${FIRMRISK_DEEPSEEK_BASE_URL:-https://openrouter.ai/api/v1}
+    api_key_env: FIRMRISK_DEEPSEEK_API_KEY
+    timeout_s: 180
+    max_concurrency: 4
+    requests_per_minute: 60
+    supports_seed: true
+    supports_json_mode: true
+
+  gpt4o:
+    model: ${FIRMRISK_GPT4O_MODEL:-openai/gpt-4o}
+    base_url: ${FIRMRISK_GPT4O_BASE_URL:-https://openrouter.ai/api/v1}
+    api_key_env: FIRMRISK_GPT4O_API_KEY
+    timeout_s: 120
+    max_concurrency: 4
+    requests_per_minute: 60
+    supports_seed: true
+    supports_json_mode: true
+
+  single:
+    model: ${FIRMRISK_SINGLE_MODEL:-<SINGLE_LLM_MODEL_ID>}
+    base_url: ${FIRMRISK_SINGLE_BASE_URL:-https://openrouter.ai/api/v1}
+    api_key_env: FIRMRISK_SINGLE_API_KEY
+    timeout_s: 180
+    max_concurrency: 1
+    supports_seed: true
+    supports_json_mode: true
+
+roles:
+  configuration: llama
+  structure: deepseek
+  fusion: gpt4o
+
+single_llm: single
+
+decoding:
+  default:
+    temperature: 0.2
+    top_p: 0.95
+    max_tokens: 1200
+    json_mode: true
+  fusion:
+    max_tokens: 1600
+
+retry:
+  max_attempts: 6
+  base_delay_s: 1.0
+  max_delay_s: 60.0
+
+repair_attempts: 2
+
+logging:
+  request_log: outputs/logs/llm_requests.jsonl
+  include_text: false

@@ -1,0 +1,19 @@
+seed: 42
+concurrency: 4
+
+levels: [medium, high]
+n_per_level: 50
+
+repeatability_runs: 60
+
+proxy_n_per_level: 40
+mask_fractions: [0.2, 0.5]
+
+generator:
+  seed: 42
+  architecture_probs: {arm: 0.5, mips: 0.3, ppc: 0.2}
+
+model_labels:
+  llama: LLaMA 3-8B
+  deepseek: DeepSeek v3
+  gpt4o: GPT-4o
